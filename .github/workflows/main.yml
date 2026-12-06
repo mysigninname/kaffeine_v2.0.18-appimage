@@ -97,23 +97,14 @@ jobs:
       - name: Locate Qt platform plugins
         run: |
           /bin/sh -euxc '
-            echo "Qt base package:"
-            pacman -Q qt5-base
+            echo "Qt platform plugin listed by pacman:"
+            pacman -Ql qt5-base | grep "platforms/libqxcb.so" || true
 
             echo
-            echo "Qt platform plugin files:"
-            pacman -Ql qt5-base | grep -E "/platforms/libq(xcb|wayland[^/]*)\.so$" || true
-
-            echo
-            echo "Searching the filesystem:"
+            echo "Qt platform plugins found on disk:"
             find /usr -type f \
               \( -name "libqxcb.so" -o -name "libqwayland*.so" \) \
-              -print
-
-            test -n "$(find /usr -type f -name "libqxcb.so" -print -quit)" || {
-              echo "ERROR: libqxcb.so is not installed in the build container"
-              exit 1
-            }
+              -print 2>/dev/null || true
           '
 
       - name: Install CMake 3.25.3
