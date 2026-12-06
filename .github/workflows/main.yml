@@ -1,6 +1,9 @@
 name: Kaffeine AppImage (sharun) - kaffeine 2.0.18
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
