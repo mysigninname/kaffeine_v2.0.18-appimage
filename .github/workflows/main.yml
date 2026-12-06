@@ -247,8 +247,11 @@ jobs:
             mkdir -p "$OUTPATH"
 
             echo "Deploying application into AppDir:"
-            ./quick-sharun "$APP_BIN"
+            export I_WANT_FAT_APPIMAGE=1
 
+            echo "Deploying application into AppDir:"
+            ./quick-sharun "$APP_BIN"
+  
             echo
             echo "Qt plugin files in AppDir:"
             find AppDir -type f \
