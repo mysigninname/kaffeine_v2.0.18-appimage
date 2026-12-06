@@ -253,6 +253,12 @@ jobs:
             export I_WANT_FAT_APPIMAGE=1
 
             echo "Deploying application into AppDir:"
+
+            echo "Qt platform plugin locations:"
+            find /usr -type f \
+            \( -name "libqxcb.so" -o -name "libqwayland*.so" \) \
+            -print 2>/dev/null || true
+            
             ./quick-sharun "$APP_BIN"
   
             echo
