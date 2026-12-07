@@ -253,18 +253,16 @@ jobs:
 
             mkdir -p "$OUTPATH"
 
-            echo "Deploying application into AppDir:"
             export I_WANT_FAT_APPIMAGE=1
-
-            echo "Deploying application into AppDir:"
 
             echo "Qt platform plugin locations:"
             find /usr -type f \
-            \( -name "libqxcb.so" -o -name "libqwayland*.so" \) \
-            -print 2>/dev/null || true
-            
+              \( -name "libqxcb.so" -o -name "libqwayland*.so" \) \
+              -print 2>/dev/null || true
+
+            echo "Deploying application into AppDir:"
             ./quick-sharun "$APP_BIN"
-  
+
             echo
             echo "Qt plugin files in AppDir:"
             find AppDir -type f \
@@ -294,43 +292,48 @@ jobs:
             cd /tmp/final-appimage-check
 
             "$FINAL_APPIMAGE" --appimage-extract \
+              > /tmp/final-appimage-extract.log 2>&1
 
             echo "Extracted root:"
             ls -la squashfs-root
+
             echo "Top-level extracted paths:"
-            find squashfs-root -maxdepth 2 -print | head -80
+            find -L squashfs-root -maxdepth 2 -print | head -80
+
             echo "Extracted regular-file count:"
-            find squashfs-root -type f | wc -l
+            find -L squashfs-root -type f | wc -l
 
-              > /tmp/final-appimage-extract.log 2>&1
-
-            find squashfs-root -name SHARUN-PACKAGE-CHECK -print
+            echo
+            echo "Sentinel:"
+            find -L squashfs-root \
+              -name "SHARUN-PACKAGE-CHECK" \
+              -print
 
             echo
             echo "Qt plugin files in extracted AppImage:"
-            find squashfs-root -type f \
+            find -L squashfs-root -type f \
               \( \
                 -name "libqxcb.so" -o \
                 -name "libqwayland*.so" -o \
                 -name "libqsqlite.so" \
               \) \
-              -print || true
+              -print
 
             echo
             echo "VLC libraries in extracted AppImage:"
-            find squashfs-root -type f \
+            find -L squashfs-root -type f \
               \( \
                 -name "libvlc.so*" -o \
                 -name "libvlccore.so*" \
               \) \
-              -print || true
+              -print
 
             echo
             echo "VLC plugin modules in extracted AppImage:"
-            find squashfs-root -type f \
+            find -L squashfs-root -type f \
               -path "*/plugins/*" \
               -name "*.so" \
-              -print || true
+              -print
 
             echo
             echo "AppImage extraction log:"
