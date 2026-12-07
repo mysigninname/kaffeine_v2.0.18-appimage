@@ -1,4 +1,4 @@
-  name: Kaffeine AppImage (sharun) - kaffeine 2.0.18
+name: Kaffeine AppImage (sharun) - kaffeine 2.0.18
 
 on:
   push:
