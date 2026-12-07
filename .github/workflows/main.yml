@@ -310,25 +310,12 @@ jobs:
             echo
             echo "Qt plugin path settings in launcher files:"
             grep -nE "QT_PLUGIN_PATH|QT_QPA_PLATFORM_PLUGIN_PATH|qt/plugins" \
-            squashfs-root/AppRun squashfs-root/AppRun.sh 2>/dev/null || true
+              squashfs-root/AppRun \
+              squashfs-root/AppRun.sh 2>/dev/null || true
 
             echo
             echo "Sentinel:"
             find -L squashfs-root -name "SHARUN-PACKAGE-CHECK" -print
-
-            echo
-            echo "AppRun links:"
-            ls -l squashfs-root/AppRun squashfs-root/AppRun.sh 2>&1 || true
-
-            echo
-            echo "Qt plugin path settings in launcher files:"
-            grep -nE "QT_PLUGIN_PATH|QT_QPA_PLATFORM_PLUGIN_PATH|qt/plugins" \
-              squashfs-root/AppRun squashfs-root/AppRun.sh 2>/dev/null || true
-
-            echo
-            echo "Sentinel:"
-            find -L squashfs-root -name "SHARUN-PACKAGE-CHECK" -print
-
 
             echo
             echo "Qt plugin files in extracted AppImage:"
