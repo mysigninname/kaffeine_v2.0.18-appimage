@@ -277,6 +277,7 @@ jobs:
 
             echo
             echo "Building AppImage:"
+            touch AppDir/SHARUN-PACKAGE-CHECK
             ./quick-sharun --make-appimage
 
             FINAL_APPIMAGE="$OUTPATH/$OUTNAME"
@@ -294,6 +295,8 @@ jobs:
 
             "$FINAL_APPIMAGE" --appimage-extract \
               > /tmp/final-appimage-extract.log 2>&1
+
+            find squashfs-root -name SHARUN-PACKAGE-CHECK -print
 
             echo
             echo "Qt plugin files in extracted AppImage:"
