@@ -273,6 +273,10 @@ jobs:
               \) \
               -print || true
 
+            sed -i '/^export PATH=/a\
+            export QT_PLUGIN_PATH="$APPDIR/lib/qt/plugins"\
+            export QT_QPA_PLATFORM_PLUGIN_PATH="$APPDIR/lib/qt/plugins/platforms"' AppDir/AppRun.sh
+
             echo
             echo "Building AppImage:"
             touch AppDir/SHARUN-PACKAGE-CHECK
