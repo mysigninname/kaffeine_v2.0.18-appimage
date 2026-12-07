@@ -294,6 +294,14 @@ jobs:
             cd /tmp/final-appimage-check
 
             "$FINAL_APPIMAGE" --appimage-extract \
+
+            echo "Extracted root:"
+            ls -la squashfs-root
+            echo "Top-level extracted paths:"
+            find squashfs-root -maxdepth 2 -print | head -80
+            echo "Extracted regular-file count:"
+            find squashfs-root -type f | wc -l
+
               > /tmp/final-appimage-extract.log 2>&1
 
             find squashfs-root -name SHARUN-PACKAGE-CHECK -print
