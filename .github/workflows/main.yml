@@ -273,7 +273,34 @@ jobs:
               \) \
               -print || true
 
-            sed -i "/^export PATH=/a export QT_PLUGIN_PATH=\${APPDIR}/lib/qt/plugins" AppDir/AppRun.sh
+            echo
+            echo "Configuring Qt and VLC plugin paths via AppDir/.env:"
+            XCB_PLUGIN="$(find -L AppDir -type f -name libqxcb.so -print -quit)"
+            test -n "$XCB_PLUGIN" || { echo "ERROR: libqxcb.so was not bundled"; exit 1; }
+            QT_PLUGINS_REL="$(dirname "$(dirname "$XCB_PLUGIN")")"
+            QT_PLUGINS_REL="${QT_PLUGINS_REL#AppDir/}"
+            printf "%s\n" \
+              "QT_PLUGIN_PATH=\${SHARUN_DIR}/$QT_PLUGINS_REL" \
+              "QT_QPA_PLATFORM_PLUGIN_PATH=\${SHARUN_DIR}/$QT_PLUGINS_REL/platforms" \
+              >> AppDir/.env
+
+            VLC_SRC="$(dirname "$(find /usr/lib -type d -path "*/vlc/plugins" -print -quit)")"
+            test -d "$VLC_SRC/plugins" || { echo "ERROR: VLC plugins not found"; exit 1; }
+            mkdir -p AppDir/shared/lib/vlc
+            cp -a "$VLC_SRC/plugins" AppDir/shared/lib/vlc/
+            # pull in the shared libraries the VLC plugins link against
+            find AppDir/shared/lib/vlc/plugins -type f -name "*.so" -print0 \
+              | xargs -0 ldd 2>/dev/null \
+              | awk "/=> \\// {print \$3}" | sort -u \
+              | while read -r dep; do
+                  base="$(basename "$dep")"
+                  find AppDir -name "$base" -print -quit | grep -q . \
+                    || cp -L "$dep" AppDir/shared/lib/ 2>/dev/null || true
+                done
+            printf "%s\n" \
+              "VLC_PLUGIN_PATH=\${SHARUN_DIR}/shared/lib/vlc/plugins" \
+              >> AppDir/.env
+            cat AppDir/.env
 
             echo
             echo "Building AppImage:"
