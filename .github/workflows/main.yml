@@ -275,7 +275,9 @@ jobs:
 
             echo
             echo "Configuring Qt and VLC plugin paths via AppDir/.env:"
-            XCB_PLUGIN="$(find -L AppDir -type f -name libqxcb.so -print -quit)"
+            # kiod6/KF6 deployment drops a stray Qt6 platforms dir; Kaffeine is Qt5
+            find AppDir -type d -path "*/lib/qt6/plugins" -prune -exec rm -rf {} + 2>/dev/null || true
+            XCB_PLUGIN="$(find -L AppDir -type f -path "*/qt/plugins/platforms/libqxcb.so" -print -quit)"
             test -n "$XCB_PLUGIN" || { echo "ERROR: libqxcb.so was not bundled"; exit 1; }
             QT_PLUGINS_REL="$(dirname "$(dirname "$XCB_PLUGIN")")"
             QT_PLUGINS_REL="${QT_PLUGINS_REL#AppDir/}"
