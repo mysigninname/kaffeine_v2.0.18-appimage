@@ -284,6 +284,15 @@ jobs:
               "QT_QPA_PLATFORM_PLUGIN_PATH=\${SHARUN_DIR}/$QT_PLUGINS_REL/platforms" \
               >> AppDir/.env
 
+            # The deployed qt.conf points at a nonexistent lib/qt6 dir, which
+            # hides every non-platform plugin (wayland shell, KDE integration, ...)
+            printf "%s\n" \
+              "[Paths]" \
+              "Prefix = ../$(dirname "$QT_PLUGINS_REL")" \
+              "Plugins = $(basename "$QT_PLUGINS_REL")" \
+              > AppDir/bin/qt.conf
+            cat AppDir/bin/qt.conf
+
             VLC_SRC="$(dirname "$(find /usr/lib -type d -path "*/vlc/plugins" -print -quit)")"
             test -d "$VLC_SRC/plugins" || { echo "ERROR: VLC plugins not found"; exit 1; }
             mkdir -p AppDir/shared/lib/vlc
