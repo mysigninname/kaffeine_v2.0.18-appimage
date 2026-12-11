@@ -249,8 +249,10 @@ jobs:
               export ICON="DUMMY"
             fi
 
+            VERSION="$(git -C /src/kaffeine describe --tags --exact-match)"
+            export VERSION="${VERSION#v}"
             export OUTPATH="/tmp/appimage-work/dist"
-            export OUTNAME="Kaffeine-2.0.18-x86_64.AppImage"
+            export OUTNAME="Kaffeine-${VERSION}-x86_64.AppImage"
 
             mkdir -p "$OUTPATH"
 
@@ -322,6 +324,7 @@ jobs:
 
             FINAL_APPIMAGE="$OUTPATH/$OUTNAME"
             test -f "$FINAL_APPIMAGE"
+            grep -Fx "X-AppImage-Version=$VERSION" "$OUTPATH/appinfo"
 
             echo
             echo "Testing the generated AppImage:"
