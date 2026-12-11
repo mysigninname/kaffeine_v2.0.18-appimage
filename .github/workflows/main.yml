@@ -38,6 +38,7 @@ jobs:
               python3 \
               vlc \
               vlc-plugin-ffmpeg \
+              vlc-plugin-dvb \
               pipewire-pulse \
               pipewire-jack \
               plasma-desktop \
