@@ -283,6 +283,7 @@ jobs:
             QT_PLUGINS_REL="$(dirname "$(dirname "$XCB_PLUGIN")")"
             QT_PLUGINS_REL="${QT_PLUGINS_REL#AppDir/}"
             printf "%s\n" \
+              "QT_QPA_PLATFORM=xcb" \
               "QT_PLUGIN_PATH=\${SHARUN_DIR}/$QT_PLUGINS_REL" \
               "QT_QPA_PLATFORM_PLUGIN_PATH=\${SHARUN_DIR}/$QT_PLUGINS_REL/platforms" \
               >> AppDir/.env
@@ -334,6 +335,8 @@ jobs:
 
             "$FINAL_APPIMAGE" --appimage-extract \
               > /tmp/final-appimage-extract.log 2>&1
+
+            grep -Fx "QT_QPA_PLATFORM=xcb" squashfs-root/.env
 
             echo "AppRun.sh contents:"
             sed -n '1,240p' squashfs-root/AppRun.sh
